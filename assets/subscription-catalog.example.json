@@ -1,0 +1,47 @@
+{
+  "currency": "CNY",
+  "platform_fee_rate": 0.15,
+  "entitlements": ["pro_access"],
+  "products": [
+    {
+      "id": "pro_monthly",
+      "type": "subscription",
+      "duration": "monthly",
+      "price": 12.0,
+      "region": "CN",
+      "entitlement": "pro_access",
+      "price_tier_valid": true
+    },
+    {
+      "id": "pro_annual",
+      "type": "subscription",
+      "duration": "annual",
+      "price": 72.0,
+      "region": "CN",
+      "entitlement": "pro_access",
+      "price_tier_valid": true
+    }
+  ],
+  "paywall": {
+    "trigger": "after_first_value_moment",
+    "primary_anchor": "annual",
+    "trial_days": 7,
+    "auto_renew_disclosed": true,
+    "cancel_path_disclosed": true,
+    "restore_purchase_available": true,
+    "monthly_equivalent": 6.0,
+    "annual_savings_percent": 50.0
+  },
+  "states_covered": [
+    "active", "trialing", "grace_period", "billing_retry",
+    "canceled_pending", "expired", "revoked"
+  ],
+  "webhook": {
+    "idempotency_key": "transaction_id",
+    "out_of_order_handled": true
+  },
+  "sandbox_paths": [
+    "first_purchase", "trial_to_paid", "cancel_before_expiry", "upgrade_downgrade",
+    "grace_period", "restore_purchase", "refund_revoke", "offline_degraded"
+  ]
+}
